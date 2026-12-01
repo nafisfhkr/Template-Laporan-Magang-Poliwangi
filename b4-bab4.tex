@@ -1,0 +1,94 @@
+%==================================================================
+% BAB IV HASIL DAN PEMBAHASAN
+% Struktur sesuai Template Laporan Magang.docx:
+%   4.1 Hasil
+%   4.2 Pembahasan
+%==================================================================
+\chapter{HASIL DAN PEMBAHASAN}
+\label{chap:hasil}
+
+%------------------------------------------------------------------
+\section{Hasil}
+%------------------------------------------------------------------
+
+Bagian ini memaparkan luaran nyata yang dihasilkan selama kegiatan magang,
+baik berupa artefak data, arsitektur sistem, maupun hasil evaluasi model.
+Sebagai contoh, \cref{tab:hasilevaluasi} merangkum perbandingan metrik
+evaluasi menggunakan pustaka \textit{scikit-learn} \citep{pedregosa2011},
+sedangkan grafik perbandingan ditampilkan pada \cref{fig:grafikhasil}.
+
+\begin{table}[H]
+  \caption{Contoh Perbandingan Kinerja Model Prediktif}
+  \label{tab:hasilevaluasi}
+  \begin{spacing}{1}
+    \centering
+    \begin{tabularx}{\textwidth}{|c|X|c|c|c|}
+      \hline
+      \rowcolor{blue!12}
+      \textbf{No} & \textbf{Model} & \textbf{Akurasi} & \textbf{Presisi} & \textbf{F1-Score} \\
+      \hline
+      1 & Logistic Regression & 84,20\% & 83,50\% & 83,85\% \\
+      \hline
+      2 & Random Forest & 91,40\% & 90,80\% & 91,10\% \\
+      \hline
+      3 & Gradient Boosting & 92,60\% & 92,10\% & 92,35\% \\
+      \hline
+    \end{tabularx}
+    \par\vspace{2pt}
+    \raggedright\noindent Sumber: Hasil Pengujian Internal (\tahun)
+  \end{spacing}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+  \begin{axis}[
+      width=11cm, height=6cm,
+      ybar, bar width=22pt,
+      ymin=70, ymax=100,
+      ylabel={Skor (\%)},
+      xlabel={Model},
+      symbolic x coords={LogReg, RandomForest, GradBoost},
+      xtick=data,
+      nodes near coords,
+      every node near coord/.append style={font=\small},
+      grid=major,
+      grid style={dashed, gray!30},
+      tick label style={font=\small},
+      label style={font=\small}
+  ]
+  \addplot[fill=blue!35, draw=black] coordinates {
+      (LogReg,84.2) (RandomForest,91.4) (GradBoost,92.6)
+  };
+  \end{axis}
+  \end{tikzpicture}
+  \caption{Perbandingan Akurasi Model}
+  \label{fig:grafikhasil}
+\end{figure}
+
+Nilai \textit{F1-Score} dihitung dari nilai presisi ($P$) dan
+\textit{recall} ($R$) sebagaimana ditunjukkan pada \cref{eq:f1score}.
+
+\begin{equation}
+  F_1 = 2 \cdot \frac{P \cdot R}{P + R}
+  \label{eq:f1score}
+\end{equation}
+
+%------------------------------------------------------------------
+\section{Pembahasan}
+%------------------------------------------------------------------
+
+Bagian ini membahas analisis terhadap hasil yang diperoleh, kendala teknis
+yang ditemui di lapangan, serta cara penyelesaiannya. Contoh penyisipan
+potongan kode program secara langsung di dalam naskah ditunjukkan pada
+\cref{lst:contohkode}.
+
+\begin{lstlisting}[language=Python,
+                   caption={Contoh Fungsi Evaluasi Sederhana},
+                   label={lst:contohkode}]
+def hitung_f1(presisi: float, recall: float) -> float:
+    """Menghitung skor F1 dari presisi dan recall."""
+    if presisi + recall == 0:
+        return 0.0
+    return 2.0 * (presisi * recall) / (presisi + recall)
+\end{lstlisting}

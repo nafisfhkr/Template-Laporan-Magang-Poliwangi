@@ -1,0 +1,23 @@
+# Berkas bantu hasil kompilasi LaTeX
+*.aux
+*.bbl
+*.blg
+*.lof
+*.log
+*.lot
+*.loa
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Hasil kompilasi PDF (opsional di-ignore jika tidak ingin ikut commit)
+laporan.pdf
+Laporan-Magang.pdf
+
+# Berkas sistem & konfigurasi lokal AI agent
+.DS_Store
+Thumbs.db
+AGENTS.md
+AGENT.md

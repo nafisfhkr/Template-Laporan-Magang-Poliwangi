@@ -1,0 +1,34 @@
+%==================================================================
+% DAFTAR ISI, DAFTAR GAMBAR, DAFTAR TABEL
+% Urutan dan pemisah halaman kosong mengikuti Template Laporan Magang.docx
+%==================================================================
+\makeatletter
+
+%--- Daftar Isi ----------------------------------------------------
+\clearpage
+\chapter*{DAFTAR ISI}
+\frontmatterentry{DAFTAR ISI}
+\begin{spacing}{1}
+\@starttoc{toc}
+\end{spacing}
+\halamankosong
+
+%--- Daftar Gambar -------------------------------------------------
+\clearpage
+\chapter*{DAFTAR GAMBAR}
+\frontmatterentry{DAFTAR GAMBAR}
+\begin{spacing}{1}
+\@starttoc{lof}
+\end{spacing}
+\halamankosong
+
+%--- Daftar Tabel --------------------------------------------------
+\clearpage
+\chapter*{DAFTAR TABEL}
+\frontmatterentry{DAFTAR TABEL}
+\begin{spacing}{1}
+\@starttoc{lot}
+\end{spacing}
+\halamankosong
+
+\makeatother

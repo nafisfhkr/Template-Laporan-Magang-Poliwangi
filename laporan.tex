@@ -1,0 +1,64 @@
+%==================================================================
+% FILE UTAMA LAPORAN MAGANG
+% Template LaTeX Laporan Magang Politeknik Negeri Banyuwangi
+% Acuan: Template Laporan Magang.docx & struktur Template-Latex-Poliwangi
+%
+% Cara memakai:
+%   1. Isi identitas di a0-identitas.tex
+%   2. Tulis Kata Pengantar di a7-katapengantar.tex
+%   3. Tulis isi bab di b1-bab1.tex sampai b5-bab5.tex
+%   4. Tambah referensi di a9-pustaka.bib
+%   5. Tambah lampiran di a10-lampiran.tex
+%   6. Kompilasi: pdflatex -> bibtex -> pdflatex -> pdflatex (atau Overleaf / VS Code LaTeX Workshop)
+%==================================================================
+
+\documentclass[12pt,a4paper,oneside,fleqn]{report}
+
+\input{a0-identitas}
+\input{untouch/xx-preambles}
+
+\begin{document}
+
+%==================================================================
+% BAGIAN AWAL LAPORAN MAGANG
+% Setiap bagian awal dipisahkan oleh \halamankosong sesuai .docx
+% Penomoran Romawi kecil (halaman sampul i tidak dicetak)
+%==================================================================
+\hypersetup{pageanchor=false}
+\include{untouch/xx-sampul}
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+\setcounter{page}{2}
+\halamankosong                                  % Halaman ii
+
+\include{untouch/xx-halamanjudul}               % Halaman iii (tanpa nomor cetak)
+\halamankosong                                  % Halaman iv
+
+\include{untouch/xx-pengesahan-laporan}         % Halaman v
+\halamankosong                                  % Halaman vi
+
+\include{a7-katapengantar}                      % Halaman vii
+\halamankosong                                  % Halaman viii
+
+\include{untouch/xx-daftar}                     % Daftar Isi, Gambar, Tabel (+ halaman kosong)
+
+%==================================================================
+% BAGIAN UTAMA LAPORAN MAGANG: BAB I - BAB V
+%==================================================================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\include{b1-bab1}
+\include{b2-bab2}
+\include{b3-bab3}
+\include{b4-bab4}
+\include{b5-bab5}
+
+%==================================================================
+% BAGIAN AKHIR: DAFTAR PUSTAKA & LAMPIRAN
+%==================================================================
+\input{untouch/xx-daftarpustaka}
+\input{a10-lampiran}
+
+\end{document}

@@ -1,0 +1,67 @@
+%==================================================================
+% SAMPUL LUAR / COVER LAPORAN MAGANG
+% Acuan: Template Laporan Magang.docx
+%
+% Ingin sampul berwarna sesuai program studi? Hapus tanda % pada
+% empat baris tikz di bawah (kompilasi dua kali).
+%==================================================================
+\begin{titlepage}
+\thispagestyle{empty}%
+\centering
+
+%--- Latar berwarna (opsional) -------------------------------------
+% \definecolor{warnasampul}{HTML}{\warnasampul}
+% \begin{tikzpicture}[remember picture, overlay]
+%   \fill[warnasampul] (current page.south west) rectangle (current page.north east);
+% \end{tikzpicture}%
+%-------------------------------------------------------------------
+
+\vspace*{0.5cm}
+
+%--- Judul: 14 pt, tebal, kapital, spasi 1 -------------------------
+\begin{spacing}{1}
+\begin{center}
+{\fontsize{14}{16.8}\selectfont\bfseries \MakeUppercase{\judulid}\par}
+\end{center}
+\end{spacing}
+
+\vspace{3\baselineskip}
+
+%--- Jenis dokumen: 14 pt, tebal, kapital --------------------------
+\begin{spacing}{1}
+\begin{center}
+{\fontsize{14}{16.8}\selectfont\bfseries LAPORAN MAGANG\par}
+\end{center}
+\end{spacing}
+
+\vspace{2.5\baselineskip}
+
+%--- Lambang Poliwangi 4 cm x 4 cm ---------------------------------
+\includegraphics[width=4cm,height=4cm,keepaspectratio]{logo-poliwangi.png}
+
+\vspace{3\baselineskip}
+
+%--- Nama dan NIM: 12 pt, tebal, spasi 1 ---------------------------
+\begin{spacing}{1}
+\begin{center}
+{\fontsize{12}{14.4}\selectfont\bfseries
+ Oleh:\par
+ \penulis\par
+ NIM. \nim\par}
+\end{center}
+\end{spacing}
+
+\vspace{3\baselineskip}
+
+%--- Program studi dan tahun: 12 pt, tebal, spasi 1 ----------------
+\begin{spacing}{1}
+\begin{center}
+{\fontsize{12}{14.4}\selectfont\bfseries
+ PROGRAM STUDI \MakeUppercase{\jenjang}\par
+ \MakeUppercase{\prodi}\par
+ \MakeUppercase{\institusi}\par
+ \tahun\par}
+\end{center}
+\end{spacing}
+
+\end{titlepage}
